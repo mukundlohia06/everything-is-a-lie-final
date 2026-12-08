@@ -29,8 +29,11 @@ func _ready() -> void:
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and is_mouse_captured():
-		set_mouse_captured(false)
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		if not _is_paused:
+			pause_requested.emit()
+		if is_mouse_captured():
+			set_mouse_captured(false)
 
 
 func _unhandled_input(event: InputEvent) -> void:
