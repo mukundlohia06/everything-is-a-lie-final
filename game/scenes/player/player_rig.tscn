@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/player/player_controller.gd" id="1_controller"]
+[ext_resource type="Script" path="res://scripts/player/player_camera.gd" id="2_camera"]
+[ext_resource type="Script" path="res://scripts/player/player_input.gd" id="3_input"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
+radius = 0.35
+height = 1.75
+
+[node name="PlayerRig" type="CharacterBody3D" node_paths=PackedStringArray("player_input", "player_camera")]
+script = ExtResource("1_controller")
+player_input = NodePath("PlayerInput")
+player_camera = NodePath("CameraPivot/Camera3D")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+shape = SubResource("CapsuleShape3D_player")
+
+[node name="CameraPivot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot" node_paths=PackedStringArray("yaw_target", "pitch_target")]
+current = true
+fov = 75.0
+script = ExtResource("2_camera")
+yaw_target = NodePath("../..")
+pitch_target = NodePath("..")
+
+[node name="PlayerInput" type="Node" parent="."]
+script = ExtResource("3_input")
